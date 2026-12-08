@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple connected graph with vertex set $V(G)$ and order $n\\ge 2$.",
+      "id": "graph-domain",
+      "lean_fragment": "G.Connected → 2 ≤ Fintype.card V →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_G(u,v)$ for the length in edges of a shortest $u$–$v$ path and $D_G(u,v)$ for the length in edges of a longest simple $u$–$v$ path, with $D_G(u,u)=0$.",
+      "id": "distance-definitions",
+      "lean_fragment": "sSup (CoincidentDistance.pathLengths G x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $w\\in V(G)\\setminus S$ and all distinct $u,v\\in S$",
+      "id": "different-distance-sets",
+      "lean_fragment": "∀ w ∉ S, ∀ u ∈ S, ∀ v ∈ S, u ≠ v → δ w u ≠ δ w v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each round retain the current vertices and simultaneously add every vertex $w$ for which $\\delta(w,x)=\\delta(w,y)$ for some distinct $x,y$ in the current set.",
+      "id": "closure-round",
+      "lean_fragment": "∃ u ∈ S, ∃ v ∈ S, u ≠ v ∧ δ w u = δ w v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d_G(w,u)=d_G(w,v)$, then $w\\in C_n^{D_G}(u,v)$. If $D_G(w,u)=D_G(w,v)$, then $w\\in C_n^{d_G}(u,v)$.",
+      "id": "cross-entailment",
+      "lean_fragment": "w ∈ CoincidentDistance.pairRounds δ₂ u v (Fintype.card V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Characterize the graphs $G$ for which, for every nonempty proper subset $S\\subsetneq V(G)$, $S$ is a DDD set if and only if $S$ is a geodesic different-distance set.",
+      "id": "family-characterization",
+      "lean_fragment": "CoincidentDistance.differentDistance G.dist S) ↔",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22e63df31e914873e3a1565431ed8f363af56254",
+  "reading": {
+    "en": {
+      "contribution": "The graph is accepted exactly when each distance matrix forces the other matrix's tie rules by finite pair expansion.",
+      "credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "motivation": "Identify when replacing shortest-path distance by longest simple-path length preserves every different-distance set.",
+      "statement": "Let $G$ be a finite simple connected graph with vertex set $V(G)$ and order $n\\ge 2$. Write $d_G(u,v)$ for the length in edges of a shortest $u$–$v$ path and $D_G(u,v)$ for the length in edges of a longest simple $u$–$v$ path, with $D_G(u,u)=0$. A nonempty proper subset $S$ of $V(G)$ is a detour different-distance set (DDD set) when $D_G(w,u)\\ne D_G(w,v)$ for every $w\\in V(G)\\setminus S$ and all distinct $u,v\\in S$. A geodesic different-distance set satisfies the same condition with $d_G$ in place of $D_G$.\n\nCharacterize the graphs $G$ for which, for every nonempty proper subset $S\\subsetneq V(G)$, $S$ is a DDD set if and only if $S$ is a geodesic different-distance set.\n\nProve the following characterization. For each distance $\\delta\\in\\{d_G,D_G\\}$ and pair of distinct vertices $u,v$, start from $C_0^\\delta(u,v)=\\{u,v\\}$. In each round retain the current vertices and simultaneously add every vertex $w$ for which $\\delta(w,x)=\\delta(w,y)$ for some distinct $x,y$ in the current set. Stop when the set is unchanged. It stabilizes within $n$ rounds, so write $C_n^\\delta(u,v)$ for the resulting set.\n\nThe two families coincide if and only if for every distinct $u,v$ and every vertex $w$, both of the following hold. If $d_G(w,u)=d_G(w,v)$, then $w\\in C_n^{D_G}(u,v)$. If $D_G(w,u)=D_G(w,v)$, then $w\\in C_n^{d_G}(u,v)$.\n\nLemma 3.11 gives a sufficient condition. For each observer $w$, the two distances have the same equality classes on $V(G)\\setminus\\{w\\}$.",
+      "title": "Graphs with Coincident Detour and Geodesic Different-Distance Sets (Alsinai–Ahmed, Problem 4.4)"
+    },
+    "zh": {
+      "contribution": "对每对不同顶点分别用两种距离扩张，检查各自的等距规则能否由另一种距离的闭包推出。",
+      "credit": "Ammar Alsinai 与 Hanan Ahmed 在 arXiv:2611.26653v1 第 13 页提出第 4.4 题第二问。原文引理 3.11 给出充分条件，定理 2.1 给出四类已知图。测地异距集沿用原文归功的 Hedetniemi、Hedetniemi、Laskar 与 Mulder 的定义。判据使用了 Wild 综述中的一般蕴含闭包方法。",
+      "motivation": "刻画用最长简单路径的长度替代最短路径距离时，哪些图会保留全体异距集。",
+      "statement": "设 $G$ 是顶点集为 $V(G)$、阶数 $n\\ge 2$ 的有限简单连通图。记 $d_G(u,v)$ 为从 $u$ 到 $v$ 的最短路径的边数，记 $D_G(u,v)$ 为从 $u$ 到 $v$ 的最长简单路径的边数，并取 $D_G(u,u)=0$。对每个 $w\\in V(G)\\setminus S$ 和所有不同的 $u,v\\in S$，若都有 $D_G(w,u)\\ne D_G(w,v)$，则非空真子集 $S$ 称为绕行异距集（DDD 集）。将同一条件中的 $D_G$ 换成 $d_G$，得到测地异距集。\n\n刻画所有满足以下性质的图 $G$。对每个非空真子集 $S\\subsetneq V(G)$，$S$ 是绕行异距集当且仅当 $S$ 是测地异距集。\n\n证明如下刻画。对每种距离 $\\delta\\in\\{d_G,D_G\\}$ 和每对不同顶点 $u,v$，从 $C_0^\\delta(u,v)=\\{u,v\\}$ 出发。每轮保留当前集合中的顶点，并同时加入所有将当前集合中两个不同顶点 $x,y$ 看成等距的观察顶点 $w$，即 $\\delta(w,x)=\\delta(w,y)$。集合不再变化即停止。它至多经过 $n$ 轮稳定，所得集合记为 $C_n^\\delta(u,v)$。\n\n两族相同当且仅当对每对不同顶点 $u,v$ 和每个顶点 $w$，以下两条都成立。若 $d_G(w,u)=d_G(w,v)$，则 $w\\in C_n^{D_G}(u,v)$。若 $D_G(w,u)=D_G(w,v)$，则 $w\\in C_n^{d_G}(u,v)$。\n\n引理 3.11 给出一个充分条件。对每个观察点 $w$，两种距离在 $V(G)\\setminus\\{w\\}$ 上的等值类相同。",
+      "title": "绕行异距集与测地异距集相同的图（Alsinai–Ahmed 问题 4.4 第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085932-241C-AlsinaiAhmedCoincidentDifferentDistanceSets",
+  "review_scope": {
+    "boundary_cases": "In order two, any distinct seed pair already equals the whole vertex set and both families consist of singletons. When a pair closure is proper, it is itself admissible. On a triangle with a pendant vertex, one geodesic tie fails the detour entailment test.",
+    "correspondence": {
+      "conclusion": "The two families are equal exactly when every geodesic tie rule follows from the detour rules and every detour tie rule follows from the geodesic rules by at most the graph order many rounds.",
+      "correspondence": "For either matrix, a nonempty proper set is admissible exactly when it contains the consequent of every tie rule whose antecedent vertices it contains. Rounds generate the least closed superset of a seed pair and stabilize by the graph order. Any proper pair closure can be tested for admissibility in both families. A full pair closure already contains every possible consequent.",
+      "definitions": "The geodesic distance is the least edge length among simple paths. Detour distance is the greatest edge length among simple paths, with zero on the diagonal. A different-distance set is nonempty and proper and excludes ties from all outside observers to distinct members.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "reviewer": "site-review-ifoKkPPB6-feFkQzusz7XBzpUKbfpX7wxB8nenPMB0o",
+      "scope": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "source_statement": "Problem 4.4, second clause, asks which graphs have identical detour and geodesic different-distance set families."
+    },
+    "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+    "domains": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+    "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+    "preparer": "site-publication-22e63df31e914873e3a1565431ed8f363af56254",
+    "reviewer": "site-review-ifoKkPPB6-feFkQzusz7XBzpUKbfpX7wxB8nenPMB0o",
+    "source_sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f",
+    "target_digest": "b95f30d13fbc380f0446a395bc20866a53ebbbfe1ddb81ce4180c1eb2cfcf06e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ammar Alsinai",
+      "Hanan Ahmed"
+    ],
+    "locator": "§4, Problem 4.4, second clause, p. 13. Definition 1.1 and the geodesic definition in §1, p. 1. See also Theorem 2.1, p. 3, and Lemma 3.11, p. 13.",
+    "path": "README.md",
+    "prior_credit": "Alsinai and Ahmed posed the classification. Their Lemma 3.11 gives the observer-partition sufficiency criterion and Theorem 2.1 gives four families where the sets coincide. Hedetniemi, Hedetniemi, Laskar and Mulder introduced the geodesic sets in 2019. The finite test applies standard implicational closure to these two graph-distance rule systems. See Marcel Wild’s survey, §2.2.1–2.2.2, for the general closure and entailment method.",
+    "revision": "22e63df31e914873e3a1565431ed8f363af56254",
+    "sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f"
+  },
+  "source_digest": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f",
+  "sources": {
+    "README.md": {
+      "sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Edge lengths of simple paths with the given endpoints. -/\ndef CoincidentDistance.pathLengths {V : Type*} (G : SimpleGraph V) (x y : V) : Set ℕ :=\n  {k | ∃ p : G.Walk x y, p.IsPath ∧ p.length = k}\n\n/-- The longest simple-path length on a finite connected graph. -/\nnoncomputable def CoincidentDistance.detour {V : Type*} (G : SimpleGraph V) (x y : V) : ℕ :=\n  sSup (CoincidentDistance.pathLengths G x y)\n\n/-- The nonempty proper sets on which every outside vertex sees distinct distances. -/\ndef CoincidentDistance.differentDistance {V : Type*} (δ : V → V → ℕ) (S : Set V) : Prop :=\n  S.Nonempty ∧ S ≠ Set.univ ∧\n    ∀ w ∉ S, ∀ u ∈ S, ∀ v ∈ S, u ≠ v → δ w u ≠ δ w v\n\n/-- Keep the current vertices and simultaneously add each vertex that sees a tie. -/\ndef CoincidentDistance.round {V : Type*} [Fintype V] [DecidableEq V]\n    (δ : V → V → ℕ) (S : Finset V) : Finset V :=\n  S ∪ Finset.univ.filter (fun w =>\n    ∃ u ∈ S, ∃ v ∈ S, u ≠ v ∧ δ w u = δ w v)\n\n/-- Start with the indicated pair and apply the specified number of rounds. -/\ndef CoincidentDistance.pairRounds {V : Type*} [Fintype V] [DecidableEq V]\n    (δ : V → V → ℕ) (u v : V) : ℕ → Finset V\n  | 0 => {u, v}\n  | k + 1 => CoincidentDistance.round δ (CoincidentDistance.pairRounds δ u v k)\n\n/-- Every tie rule of the first matrix follows from the second matrix's rounds. -/\ndef CoincidentDistance.pairRulesEntailed {V : Type*} [Fintype V] [DecidableEq V]\n    (δ₁ δ₂ : V → V → ℕ) : Prop :=\n  ∀ u v w : V, u ≠ v → δ₁ w u = δ₁ w v →\n    w ∈ CoincidentDistance.pairRounds δ₂ u v (Fintype.card V)\n\n/-- Problem 4.4, second clause, with a finite pair-closure test for the requested class. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    G.Connected → 2 ≤ Fintype.card V →\n    ( (∀ S : Set V, CoincidentDistance.differentDistance (CoincidentDistance.detour G) S ↔\n        CoincidentDistance.differentDistance G.dist S) ↔\n      CoincidentDistance.pairRulesEntailed G.dist (CoincidentDistance.detour G) ∧\n        CoincidentDistance.pairRulesEntailed (CoincidentDistance.detour G) G.dist )\n",
+    "state": "preparing",
+    "target_digest": "b95f30d13fbc380f0446a395bc20866a53ebbbfe1ddb81ce4180c1eb2cfcf06e"
+  },
+  "target_id": "proposition"
+}

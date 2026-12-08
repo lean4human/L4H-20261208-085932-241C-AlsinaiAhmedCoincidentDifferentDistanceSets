@@ -24,6 +24,30 @@
           "value": "该分类判断何时从最短路径改用最长简单路径会保留全部符合条件的顶点集，从而也保留包含极大集基数的两个极值。"
         }
       },
+      "review": {
+        "boundary_cases": "In order two, any distinct seed pair already equals the whole vertex set and both families consist of singletons. When a pair closure is proper, it is itself admissible. On a triangle with a pendant vertex, one geodesic tie fails the detour entailment test.",
+        "correspondence": {
+          "conclusion": "The two families are equal exactly when every geodesic tie rule follows from the detour rules and every detour tie rule follows from the geodesic rules by at most the graph order many rounds.",
+          "correspondence": "For either matrix, a nonempty proper set is admissible exactly when it contains the consequent of every tie rule whose antecedent vertices it contains. Rounds generate the least closed superset of a seed pair and stabilize by the graph order. Any proper pair closure can be tested for admissibility in both families. A full pair closure already contains every possible consequent.",
+          "definitions": "The geodesic distance is the least edge length among simple paths. Detour distance is the greatest edge length among simple paths, with zero on the diagonal. A different-distance set is nonempty and proper and excludes ties from all outside observers to distinct members.",
+          "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+          "reviewer": "site-review-ifoKkPPB6-feFkQzusz7XBzpUKbfpX7wxB8nenPMB0o",
+          "scope": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+          "source_statement": "Problem 4.4, second clause, asks which graphs have identical detour and geodesic different-distance set families."
+        },
+        "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+        "domains": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+        "evidence": {
+          "audit_sha256": "4fbac56d4c14770a75b87ba9ef7696e73a9b0795959f8da46295714416b2a21f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40761ac445a86b2a80686c6ae2c3c483ba58efa5c623d5fac3be1e3f2ff10b2b"
+        },
+        "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+        "preparer": "site-publication-22e63df31e914873e3a1565431ed8f363af56254",
+        "reviewer": "site-review-ifoKkPPB6-feFkQzusz7XBzpUKbfpX7wxB8nenPMB0o",
+        "source_sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f",
+        "target_digest": "b95f30d13fbc380f0446a395bc20866a53ebbbfe1ddb81ce4180c1eb2cfcf06e"
+      },
       "source": {
         "authors": [
           "Ammar Alsinai",
@@ -35,7 +59,7 @@
         "revision": "22e63df31e914873e3a1565431ed8f363af56254",
         "sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b95f30d13fbc380f0446a395bc20866a53ebbbfe1ddb81ce4180c1eb2cfcf06e"
     }
   }
