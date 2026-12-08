@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In order two, any distinct seed pair already equals the whole vertex set and both families consist of singletons. When a pair closure is proper, it is itself admissible. On a triangle with a pendant vertex, one geodesic tie fails the detour entailment test.",
+      "clause": "graph-domain",
+      "conclusion": "The graph assumptions match page 1 of the source.",
+      "definitions": "Fintype supplies the order. SimpleGraph supplies an undirected loopless edge relation.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "The target quantifies over all finite vertex types and simple graphs on them.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the diagonal only the empty walk is a simple path.",
+      "clause": "distance-definitions",
+      "conclusion": "Connectedness makes this length set nonempty and a simple path uses at most n minus one edges, so the supremum is attained.",
+      "definitions": "Mathlib G.dist is realized by a shortest simple path. The sSup ranges over edge lengths of Walk.IsPath witnesses.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "Both distances are defined for all ordered vertex pairs.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full sets are excluded and every singleton is admissible.",
+      "clause": "different-distance-sets",
+      "conclusion": "The same predicate with different distance functions defines the two families.",
+      "definitions": "Set.Nonempty and inequality with Set.univ enforce the nonempty proper condition of Definition 1.1 and its geodesic analogue.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "The outside observer is universally quantified and both distinct inside vertices range over the set.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair with no tie outside its seed is stable at round zero.",
+      "clause": "closure-round",
+      "conclusion": "Every nonstationary round strictly increases cardinality. An attained fixed point persists.",
+      "definitions": "The next round unions the old set with a filter over all vertices. Old observers that tie a pair are already included.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "For each matrix and seed pair, the witnesses for an addition both belong to the old round.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a test fails, the second matrix closure excludes the observer and is a proper set in only one family.",
+      "clause": "cross-entailment",
+      "conclusion": "The two families are equal exactly when every geodesic tie rule follows from the detour rules and every detour tie rule follows from the geodesic rules by at most the graph order many rounds.",
+      "definitions": "A tie from the first matrix is tested for membership in the pair closure under the second.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "Each ordered distinct seed pair and each observer are tested in both directions.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In order two, any distinct seed pair already equals the whole vertex set and both families consist of singletons. When a pair closure is proper, it is itself admissible. On a triangle with a pendant vertex, one geodesic tie fails the detour entailment test.",
+      "clause": "family-characterization",
+      "conclusion": "The two families are equal exactly when every geodesic tie rule follows from the detour rules and every detour tie rule follows from the geodesic rules by at most the graph order many rounds.",
+      "definitions": "The geodesic distance is the least edge length among simple paths. Detour distance is the greatest edge length among simple paths, with zero on the diagonal. A different-distance set is nonempty and proper and excludes ties from all outside observers to distinct members.",
+      "dependencies": "Use the fixed Mathlib simple graph walk and distance declarations. The proof of the frozen equivalence imports Target and has no TrureTuring theorem dependency.",
+      "hypotheses": "The paper fixes finite simple connected graphs of order at least two. The instance for decidable vertex equality supports finite-set operations and is available on every finite vertex set.",
+      "nonvacuity": "Order at least two provides a distinct pair and proper singleton sets in both families. The connected path and the triangle with a pendant vertex give positive and negative cases, respectively.",
+      "quantifiers": "The outer domain is all source graphs. Equality of families requires membership equivalence for every subset.",
+      "scope_and_credit": "Ammar Alsinai and Hanan Ahmed posed Problem 4.4, second clause, in arXiv:2611.26653v1, p. 13. Their Lemma 3.11 proves a sufficient condition and Theorem 2.1 gives four known graph families. The geodesic definition is credited in the paper to J. T. Hedetniemi, S. T. Hedetniemi, R. C. Laskar and H. M. Mulder. The finite criterion applies the implicational closure method described by Marcel Wild.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40761ac445a86b2a80686c6ae2c3c483ba58efa5c623d5fac3be1e3f2ff10b2b",
+  "repository": "lean4human/L4H-20261208-085932-241C-AlsinaiAhmedCoincidentDifferentDistanceSets",
+  "reviewer_operation": "site-review-ifoKkPPB6-feFkQzusz7XBzpUKbfpX7wxB8nenPMB0o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 1 and Definition 1.1 supply the domain and the two set predicates. Problem 4.4, p. 13, leaves the form of a characterization open. Distances are determined from the graph by simple path lengths. The frozen criterion then uses only the two distance matrices, pair seeds and bounded growth. Each round stays inside every admissible set containing the seed. Each nonstationary round strictly adds a vertex, and an unchanged round remains unchanged. The closure is nonempty and fixed by round n. If proper, it is admissible for its own matrix, and family equality forces the other matrix's conclusions into it. If it is the whole vertex set, every consequent already belongs to it. Conversely, mutual rule entailment forces any admissible set of either matrix to satisfy the other matrix's outside-observer condition. This establishes both directions throughout the source's graph domain. Lemma 3.11 proves only the stated sufficient condition. The opening clause of 4.4 concerns two detour cardinality extrema and is catalogued under its own identity.",
+  "source_digest": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f",
+  "target_id": "proposition"
+}
