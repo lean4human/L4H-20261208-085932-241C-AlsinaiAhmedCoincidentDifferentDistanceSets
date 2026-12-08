@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085932-241C-AlsinaiAhmedCoincidentDifferentDistanceSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected graph with vertex set $V(G)$ and order $n\\ge 2$. Write $d_G(u,v)$ for the length in edges of a shortest $u$–$v$ path and $D_G(u,v)$ for the length in edges of a longest simple $u$–$v$ path, with $D_G(u,u)=0$. A nonempty proper subset $S$ of $V(G)$ is a detour different-distance set (DDD set) when $D_G(w,u)\\ne D_G(w,v)$ for every $w\\in V(G)\\setminus S$ and all distinct $u,v\\in S$. A geodesic different-distance set satisfies the same condition with $d_G$ in place of $D_G$.\n\nCharacterize the graphs $G$ for which, for every nonempty proper subset $S\\subsetneq V(G)$, $S$ is a DDD set if and only if $S$ is a geodesic different-distance set.\n\nProve the following characterization. For each distance $\\delta\\in\\{d_G,D_G\\}$ and pair of distinct vertices $u,v$, start from $C_0^\\delta(u,v)=\\{u,v\\}$. In each round retain the current vertices and simultaneously add every vertex $w$ for which $\\delta(w,x)=\\delta(w,y)$ for some distinct $x,y$ in the current set. Stop when the set is unchanged. It stabilizes within $n$ rounds, so write $C_n^\\delta(u,v)$ for the resulting set.\n\nThe two families coincide if and only if for every distinct $u,v$ and every vertex $w$, both of the following hold. If $d_G(w,u)=d_G(w,v)$, then $w\\in C_n^{D_G}(u,v)$. If $D_G(w,u)=D_G(w,v)$, then $w\\in C_n^{d_G}(u,v)$.\n\nLemma 3.11 gives a sufficient condition. For each observer $w$, the two distances have the same equality classes on $V(G)\\setminus\\{w\\}$.",
+          "title": "Graphs with Coincident Detour and Geodesic Different-Distance Sets (Alsinai–Ahmed, Problem 4.4)",
+          "value": "Agreement determines when passing from shortest paths to longest simple paths preserves every admissible vertex set, and therefore preserves both inclusion-maximal cardinality extrema."
+        },
+        "zh": {
+          "statement": "设 $G$ 是顶点集为 $V(G)$、阶数 $n\\ge 2$ 的有限简单连通图。记 $d_G(u,v)$ 为从 $u$ 到 $v$ 的最短路径的边数，记 $D_G(u,v)$ 为从 $u$ 到 $v$ 的最长简单路径的边数，并取 $D_G(u,u)=0$。对每个 $w\\in V(G)\\setminus S$ 和所有不同的 $u,v\\in S$，若都有 $D_G(w,u)\\ne D_G(w,v)$，则非空真子集 $S$ 称为绕行异距集（DDD 集）。将同一条件中的 $D_G$ 换成 $d_G$，得到测地异距集。\n\n刻画所有满足以下性质的图 $G$。对每个非空真子集 $S\\subsetneq V(G)$，$S$ 是绕行异距集当且仅当 $S$ 是测地异距集。\n\n证明如下刻画。对每种距离 $\\delta\\in\\{d_G,D_G\\}$ 和每对不同顶点 $u,v$，从 $C_0^\\delta(u,v)=\\{u,v\\}$ 出发。每轮保留当前集合中的顶点，并同时加入所有将当前集合中两个不同顶点 $x,y$ 看成等距的观察顶点 $w$，即 $\\delta(w,x)=\\delta(w,y)$。集合不再变化即停止。它至多经过 $n$ 轮稳定，所得集合记为 $C_n^\\delta(u,v)$。\n\n两族相同当且仅当对每对不同顶点 $u,v$ 和每个顶点 $w$，以下两条都成立。若 $d_G(w,u)=d_G(w,v)$，则 $w\\in C_n^{D_G}(u,v)$。若 $D_G(w,u)=D_G(w,v)$，则 $w\\in C_n^{d_G}(u,v)$。\n\n引理 3.11 给出一个充分条件。对每个观察点 $w$，两种距离在 $V(G)\\setminus\\{w\\}$ 上的等值类相同。",
+          "title": "绕行异距集与测地异距集相同的图（Alsinai–Ahmed 问题 4.4 第二问）",
+          "value": "该分类判断何时从最短路径改用最长简单路径会保留全部符合条件的顶点集，从而也保留包含极大集基数的两个极值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ammar Alsinai",
+          "Hanan Ahmed"
+        ],
+        "locator": "§4, Problem 4.4, second clause, p. 13. Definition 1.1 and the geodesic definition in §1, p. 1. See also Theorem 2.1, p. 3, and Lemma 3.11, p. 13.",
+        "path": "README.md",
+        "prior_credit": "Alsinai and Ahmed posed the classification. Their Lemma 3.11 gives the observer-partition sufficiency criterion and Theorem 2.1 gives four families where the sets coincide. Hedetniemi, Hedetniemi, Laskar and Mulder introduced the geodesic sets in 2019. The finite test applies standard implicational closure to these two graph-distance rule systems. See Marcel Wild’s survey, §2.2.1–2.2.2, for the general closure and entailment method.",
+        "revision": "22e63df31e914873e3a1565431ed8f363af56254",
+        "sha256": "5e6d87cddc432b513643ea9043c1fba839520856b327909dc643ce0ddb15773f"
+      },
+      "state": "preparing",
+      "target_digest": "b95f30d13fbc380f0446a395bc20866a53ebbbfe1ddb81ce4180c1eb2cfcf06e"
+    }
+  }
 }
